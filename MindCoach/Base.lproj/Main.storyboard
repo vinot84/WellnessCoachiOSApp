@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="navigation-controller">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="navigation-scene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="navigation-controller" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="navigation-bar">
+                        <rect key="frame" x="0.0" y="118" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="root-segue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-709.16030534351137" y="-34.507042253521128"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="MindCoach" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="main-stack-view">
+                                <rect key="frame" x="40" y="224.66666666666666" width="313" height="402.66666666666674"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="logo-image-view">
+                                        <rect key="frame" x="106.66666666666666" y="0.0" width="100" height="100"/>
+                                        <color key="backgroundColor" systemColor="systemBlue"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="100" id="logo-height-constraint"/>
+                                            <constraint firstAttribute="width" constant="100" id="logo-width-constraint"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="50"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome to MindCoach" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="welcome-label">
+                                        <rect key="frame" x="0.0" y="130.00000000000003" width="313" height="76.666666666666657"/>
+                                        <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="32"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your AI-powered mental wellness companion. Get personalized coaching and support whenever you need it." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="subtitle-label">
+                                        <rect key="frame" x="0.0" y="236.66666666666663" width="313" height="86"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="18"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="get-started-button">
+                                        <rect key="frame" x="81.666666666666686" y="352.66666666666674" width="150" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="button-height-constraint"/>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="button-width-constraint"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Get Started">
+                                            <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="18"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="getStartedButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="button-action"/>
+                                            <segue destination="categories-controller" kind="show" identifier="showCoachingCategories" id="categories-segue"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="subtitle-label" firstAttribute="leading" secondItem="main-stack-view" secondAttribute="leading" id="subtitle-leading"/>
+                                    <constraint firstItem="subtitle-label" firstAttribute="trailing" secondItem="main-stack-view" secondAttribute="trailing" id="subtitle-trailing"/>
+                                    <constraint firstItem="welcome-label" firstAttribute="leading" secondItem="main-stack-view" secondAttribute="leading" id="welcome-leading"/>
+                                    <constraint firstItem="welcome-label" firstAttribute="trailing" secondItem="main-stack-view" secondAttribute="trailing" id="welcome-trailing"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="main-stack-view" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="main-stack-center-y"/>
+                            <constraint firstItem="main-stack-view" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="40" id="main-stack-leading"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="main-stack-view" secondAttribute="trailing" constant="40" id="main-stack-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="main-nav-item">
+                        <barButtonItem key="rightBarButtonItem" image="gear" catalog="system" id="settings-bar-button">
+                            <connections>
+                                <segue destination="settings-controller" kind="show" identifier="showSettings" id="settings-segue"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="getStartedButton" destination="get-started-button" id="button-outlet"/>
+                        <outlet property="logoImageView" destination="logo-image-view" id="logo-outlet"/>
+                        <outlet property="subtitleLabel" destination="subtitle-label" id="subtitle-outlet"/>
+                        <outlet property="welcomeLabel" destination="welcome-label" id="welcome-outlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="20.610687022900763" y="-34.507042253521128"/>
+        </scene>
+        <!--Choose Your Support-->
+        <scene sceneID="categories-scene">
+            <objects>
+                <viewController id="categories-controller" customClass="CoachingCategoriesViewController" customModule="MindCoach" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="categories-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="categories-collection-view">
+                                <rect key="frame" x="20" y="162" width="353" height="602"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="16" minimumInteritemSpacing="16" id="collection-layout">
+                                    <size key="itemSize" width="160" height="80"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="20" maxX="0.0" maxY="20"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CategoryCell" id="category-cell">
+                                        <rect key="frame" x="41" y="20" width="270.66666666666669" height="89"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="cell-content-view">
+                                            <rect key="frame" x="0.0" y="0.0" width="270.66666666666669" height="89"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="cell-horizontal-stack">
+                                                    <rect key="frame" x="15.999999999999986" y="16.000000000000004" width="238.66666666666663" height="40.333333333333343"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="cell-icon-view">
+                                                            <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
+                                                            <color key="tintColor" systemColor="systemBlue"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="24" id="icon-height"/>
+                                                                <constraint firstAttribute="width" constant="24" id="icon-width"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="cell-text-stack">
+                                                            <rect key="frame" x="35.999999999999986" y="0.0" width="202.66666666666663" height="40.333333333333336"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cell-title-label">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="202.66666666666666" height="19.333333333333332"/>
+                                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Two-line description of support" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cell-description-label">
+                                                                    <rect key="frame" x="0.0" y="23.333333333333336" width="202.66666666666666" height="17"/>
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                            <constraints>
+                                                                <constraint firstItem="cell-description-label" firstAttribute="leading" secondItem="cell-text-stack" secondAttribute="leading" id="desc-leading-text"/>
+                                                                <constraint firstItem="cell-description-label" firstAttribute="trailing" secondItem="cell-text-stack" secondAttribute="trailing" id="desc-trailing-text"/>
+                                                                <constraint firstItem="cell-title-label" firstAttribute="leading" secondItem="cell-text-stack" secondAttribute="leading" id="title-leading-text"/>
+                                                                <constraint firstItem="cell-title-label" firstAttribute="trailing" secondItem="cell-text-stack" secondAttribute="trailing" id="title-trailing-text"/>
+                                                            </constraints>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="cell-text-stack" firstAttribute="leading" secondItem="cell-icon-view" secondAttribute="trailing" constant="12" id="text-leading"/>
+                                                        <constraint firstItem="cell-text-stack" firstAttribute="trailing" secondItem="cell-horizontal-stack" secondAttribute="trailing" id="text-trailing"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="cell-horizontal-stack" secondAttribute="bottom" constant="16" id="cell-bottom"/>
+                                                <constraint firstItem="cell-horizontal-stack" firstAttribute="leading" secondItem="cell-content-view" secondAttribute="leading" constant="16" id="cell-leading"/>
+                                                <constraint firstItem="cell-horizontal-stack" firstAttribute="top" secondItem="cell-content-view" secondAttribute="top" constant="16" id="cell-top"/>
+                                                <constraint firstAttribute="trailing" secondItem="cell-horizontal-stack" secondAttribute="trailing" constant="16" id="cell-trailing"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="12"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </collectionViewCell>
+                                </cells>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="categories-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="categories-safe-area" firstAttribute="bottom" secondItem="categories-collection-view" secondAttribute="bottom" constant="20" id="collection-bottom"/>
+                            <constraint firstItem="categories-collection-view" firstAttribute="leading" secondItem="categories-safe-area" secondAttribute="leading" constant="20" id="collection-leading"/>
+                            <constraint firstItem="categories-collection-view" firstAttribute="top" secondItem="categories-safe-area" secondAttribute="top" id="collection-top"/>
+                            <constraint firstItem="categories-safe-area" firstAttribute="trailing" secondItem="categories-collection-view" secondAttribute="trailing" constant="20" id="collection-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Choose Your Support" id="categories-nav-item"/>
+                    <connections>
+                        <outlet property="categoriesCollectionView" destination="categories-collection-view" id="collection-outlet"/>
+                        <segue destination="text-chat-controller" kind="show" identifier="showTextChat" id="text-chat-segue"/>
+                        <segue destination="voice-chat-controller" kind="show" identifier="showVoiceChat" id="voice-chat-segue"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="categories-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="751.14503816793888" y="-34.507042253521128"/>
+        </scene>
+        <!--Text Coaching-->
+        <scene sceneID="text-chat-scene">
+            <objects>
+                <viewController id="text-chat-controller" customClass="TextChatViewController" customModule="MindCoach" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="text-chat-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="chat-table-view">
+                                <rect key="frame" x="0.0" y="162" width="393" height="606"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="input-container-view">
+                                <rect key="frame" x="0.0" y="768" width="393" height="84"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="input-stack-view">
+                                        <rect key="frame" x="16" y="12" width="361" height="40"/>
+                                        <subviews>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="Type your message..." textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="message-input-text-view">
+                                                <rect key="frame" x="0.0" y="0.0" width="305" height="40"/>
+                                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="input-height"/>
+                                                </constraints>
+                                                <color key="textColor" systemColor="placeholderTextColor"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="send-button">
+                                                <rect key="frame" x="317" y="0.0" width="44" height="40"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="40" id="send-height"/>
+                                                    <constraint firstAttribute="width" constant="44" id="send-width"/>
+                                                </constraints>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="paperplane.fill" catalog="system">
+                                                    <color key="baseBackgroundColor" systemColor="systemBlue"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="sendButtonTapped:" destination="text-chat-controller" eventType="touchUpInside" id="send-button-action"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="input-stack-view" secondAttribute="bottom" constant="32" id="input-bottom"/>
+                                    <constraint firstItem="input-stack-view" firstAttribute="leading" secondItem="input-container-view" secondAttribute="leading" constant="16" id="input-leading"/>
+                                    <constraint firstItem="input-stack-view" firstAttribute="top" secondItem="input-container-view" secondAttribute="top" constant="12" id="input-top"/>
+                                    <constraint firstAttribute="trailing" secondItem="input-stack-view" secondAttribute="trailing" constant="16" id="input-trailing"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="text-chat-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="input-container-view" secondAttribute="bottom" id="container-bottom"/>
+                            <constraint firstItem="input-container-view" firstAttribute="leading" secondItem="text-chat-view" secondAttribute="leading" id="container-leading"/>
+                            <constraint firstItem="input-container-view" firstAttribute="top" secondItem="chat-table-view" secondAttribute="bottom" id="container-top"/>
+                            <constraint firstAttribute="trailing" secondItem="input-container-view" secondAttribute="trailing" id="container-trailing"/>
+                            <constraint firstItem="chat-table-view" firstAttribute="leading" secondItem="text-chat-safe-area" secondAttribute="leading" id="table-leading"/>
+                            <constraint firstItem="chat-table-view" firstAttribute="top" secondItem="text-chat-safe-area" secondAttribute="top" id="table-top"/>
+                            <constraint firstItem="chat-table-view" firstAttribute="trailing" secondItem="text-chat-safe-area" secondAttribute="trailing" id="table-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Text Coaching" id="text-nav-item"/>
+                    <connections>
+                        <outlet property="chatTableView" destination="chat-table-view" id="table-outlet"/>
+                        <outlet property="messageInputView" destination="message-input-text-view" id="input-outlet"/>
+                        <outlet property="sendButton" destination="send-button" id="send-outlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="text-chat-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1496.9465648854964" y="-338.02816901408448"/>
+        </scene>
+        <!--Voice Coaching-->
+        <scene sceneID="voice-chat-scene">
+            <objects>
+                <viewController id="voice-chat-controller" customClass="VoiceChatViewController" customModule="MindCoach" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="voice-chat-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="40" translatesAutoresizingMaskIntoConstraints="NO" id="voice-stack-view">
+                                <rect key="frame" x="40" y="283.66666666666663" width="313" height="284.66666666666663"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Voice Coaching Session" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="voice-chat-title-label">
+                                        <rect key="frame" x="22.666666666666657" y="0.0" width="267.66666666666674" height="28.666666666666668"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="microphone-button">
+                                        <rect key="frame" x="116.66666666666666" y="68.666666666666629" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="80" id="mic-height"/>
+                                            <constraint firstAttribute="width" constant="80" id="mic-width"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="mic.fill" catalog="system">
+                                            <color key="baseBackgroundColor" systemColor="systemBlue"/>
+                                        </buttonConfiguration>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="40"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="microphoneButtonTapped:" destination="voice-chat-controller" eventType="touchUpInside" id="mic-action"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tap to speak with your AI coach" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="voice-instruction-label">
+                                        <rect key="frame" x="0.0" y="188.66666666666663" width="313" height="21.666666666666657"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="end-session-button">
+                                        <rect key="frame" x="98" y="250.33333333333334" width="117" height="34.333333333333343"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="100" id="end-width"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="End Session"/>
+                                        <connections>
+                                            <action selector="endSessionTapped:" destination="voice-chat-controller" eventType="touchUpInside" id="end-action"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="voice-instruction-label" firstAttribute="leading" secondItem="voice-stack-view" secondAttribute="leading" id="instruction-leading"/>
+                                    <constraint firstItem="voice-instruction-label" firstAttribute="trailing" secondItem="voice-stack-view" secondAttribute="trailing" id="instruction-trailing"/>
+                                    <constraint firstItem="voice-chat-title-label" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="voice-stack-view" secondAttribute="leading" id="voice-title-leading-constraint"/>
+                                    <constraint firstItem="voice-chat-title-label" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="voice-stack-view" secondAttribute="trailing" id="voice-title-trailing-constraint"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="voice-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="voice-stack-view" firstAttribute="centerY" secondItem="voice-chat-view" secondAttribute="centerY" id="voice-center-y"/>
+                            <constraint firstItem="voice-stack-view" firstAttribute="leading" secondItem="voice-safe-area" secondAttribute="leading" constant="40" id="voice-stack-leading"/>
+                            <constraint firstItem="voice-safe-area" firstAttribute="trailing" secondItem="voice-stack-view" secondAttribute="trailing" constant="40" id="voice-stack-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Voice Coaching" id="voice-nav-item"/>
+                    <connections>
+                        <outlet property="endSessionButton" destination="end-session-button" id="end-outlet"/>
+                        <outlet property="instructionLabel" destination="voice-instruction-label" id="instruction-outlet"/>
+                        <outlet property="microphoneButton" destination="microphone-button" id="mic-outlet"/>
+                        <outlet property="titleLabel" destination="voice-chat-title-label" id="voice-title-outlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="voice-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1496.9465648854964" y="269.0140845070423"/>
+        </scene>
+        <!--Settings-->
+        <scene sceneID="settings-scene">
+            <objects>
+                <viewController id="settings-controller" customClass="SettingsViewController" customModule="MindCoach" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="settings-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="settings-scroll-view">
+                                <rect key="frame" x="0.0" y="162" width="393" height="656"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="settings-stack-view">
+                                        <rect key="frame" x="40" y="40" width="313" height="400"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="voice-settings-container">
+                                                <rect key="frame" x="0.0" y="0.0" width="313" height="120"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🎵 Voice Tone" textAlignment="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="settings-voice-title-label">
+                                                        <rect key="frame" x="0.0" y="0.0" width="313" height="24"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="voice-tone-segmented-control">
+                                                        <rect key="frame" x="0.0" y="34" width="313" height="32"/>
+                                                        <segments>
+                                                            <segment title="Calm"/>
+                                                        </segments>
+                                                    </segmentedControl>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="voice-demo-button">
+                                                        <rect key="frame" x="106.66666666666666" y="80" width="100" height="40"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="40" id="demo-button-height"/>
+                                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="100" id="demo-button-width"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Button"/>
+                                                        <buttonConfiguration key="configuration" style="filled" title="Test Voice">
+                                                            <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="16"/>
+                                                        </buttonConfiguration>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="120" id="voice-container-height"/>
+                                                    <constraint firstItem="settings-voice-title-label" firstAttribute="leading" secondItem="voice-settings-container" secondAttribute="leading" id="settings-voice-title-leading"/>
+                                                    <constraint firstItem="settings-voice-title-label" firstAttribute="top" secondItem="voice-settings-container" secondAttribute="top" id="settings-voice-title-top"/>
+                                                    <constraint firstAttribute="trailing" secondItem="settings-voice-title-label" secondAttribute="trailing" id="settings-voice-title-trailing"/>
+                                                    <constraint firstItem="voice-tone-segmented-control" firstAttribute="leading" secondItem="voice-settings-container" secondAttribute="leading" id="voice-segmented-leading"/>
+                                                    <constraint firstItem="voice-tone-segmented-control" firstAttribute="top" secondItem="settings-voice-title-label" secondAttribute="bottom" constant="10" id="voice-segmented-top"/>
+                                                    <constraint firstAttribute="trailing" secondItem="voice-tone-segmented-control" secondAttribute="trailing" id="voice-segmented-trailing"/>
+                                                    <constraint firstItem="voice-demo-button" firstAttribute="centerX" secondItem="voice-settings-container" secondAttribute="centerX" id="demo-button-center-x"/>
+                                                    <constraint firstItem="voice-demo-button" firstAttribute="top" secondItem="voice-tone-segmented-control" secondAttribute="bottom" constant="15" id="demo-button-top"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="theme-settings-container">
+                                                <rect key="frame" x="0.0" y="150" width="313" height="80"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🎨 App Theme" textAlignment="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="theme-title-label">
+                                                        <rect key="frame" x="0.0" y="0.0" width="313" height="24"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="theme-segmented-control">
+                                                        <rect key="frame" x="0.0" y="34" width="313" height="32"/>
+                                                        <segments>
+                                                            <segment title="Light"/>
+                                                        </segments>
+                                                    </segmentedControl>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="80" id="theme-container-height"/>
+                                                    <constraint firstItem="theme-title-label" firstAttribute="leading" secondItem="theme-settings-container" secondAttribute="leading" id="theme-title-leading"/>
+                                                    <constraint firstItem="theme-title-label" firstAttribute="top" secondItem="theme-settings-container" secondAttribute="top" id="theme-title-top"/>
+                                                    <constraint firstAttribute="trailing" secondItem="theme-title-label" secondAttribute="trailing" id="theme-title-trailing"/>
+                                                    <constraint firstItem="theme-segmented-control" firstAttribute="leading" secondItem="theme-settings-container" secondAttribute="leading" id="theme-segmented-leading"/>
+                                                    <constraint firstItem="theme-segmented-control" firstAttribute="top" secondItem="theme-title-label" secondAttribute="bottom" constant="10" id="theme-segmented-top"/>
+                                                    <constraint firstAttribute="trailing" secondItem="theme-segmented-control" secondAttribute="trailing" id="theme-segmented-trailing"/>
+                                                </constraints>
+                                            </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="save-settings-button">
+                                                <rect key="frame" x="81.666666666666686" y="260" width="150" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="save-height"/>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="save-width"/>
+                                                </constraints>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Save Settings">
+                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="18"/>
+                                                    <color key="baseBackgroundColor" systemColor="systemGreen"/>
+                                                </buttonConfiguration>
+                                            </button>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="voice-settings-container" firstAttribute="leading" secondItem="settings-stack-view" secondAttribute="leading" id="voice-container-leading"/>
+                                            <constraint firstItem="voice-settings-container" firstAttribute="trailing" secondItem="settings-stack-view" secondAttribute="trailing" id="voice-container-trailing"/>
+                                            <constraint firstItem="theme-settings-container" firstAttribute="leading" secondItem="settings-stack-view" secondAttribute="leading" id="theme-container-leading"/>
+                                            <constraint firstItem="theme-settings-container" firstAttribute="trailing" secondItem="settings-stack-view" secondAttribute="trailing" id="theme-container-trailing"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="settings-stack-view" firstAttribute="leading" secondItem="settings-scroll-view" secondAttribute="leading" constant="40" id="settings-scroll-stack-leading"/>
+                                    <constraint firstItem="settings-stack-view" firstAttribute="top" secondItem="settings-scroll-view" secondAttribute="top" constant="40" id="settings-scroll-stack-top"/>
+                                    <constraint firstAttribute="trailing" secondItem="settings-stack-view" secondAttribute="trailing" constant="40" id="settings-scroll-stack-trailing"/>
+                                    <constraint firstAttribute="bottom" secondItem="settings-stack-view" secondAttribute="bottom" constant="40" id="settings-scroll-stack-bottom"/>
+                                    <constraint firstItem="settings-stack-view" firstAttribute="width" secondItem="settings-scroll-view" secondAttribute="width" constant="-80" id="settings-scroll-stack-width"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="settings-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="settings-scroll-view" firstAttribute="leading" secondItem="settings-safe-area" secondAttribute="leading" id="scroll-leading"/>
+                            <constraint firstItem="settings-scroll-view" firstAttribute="top" secondItem="settings-safe-area" secondAttribute="top" id="scroll-top"/>
+                            <constraint firstItem="settings-safe-area" firstAttribute="trailing" secondItem="settings-scroll-view" secondAttribute="trailing" id="scroll-trailing"/>
+                            <constraint firstItem="settings-safe-area" firstAttribute="bottom" secondItem="settings-scroll-view" secondAttribute="bottom" id="scroll-bottom"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Settings" id="settings-nav-item"/>
+                    <connections>
+                        <outlet property="saveButton" destination="save-settings-button" id="save-button-outlet"/>
+                        <outlet property="themeSegmentedControl" destination="theme-segmented-control" id="theme-segmented-outlet"/>
+                        <outlet property="voiceDemoButton" destination="voice-demo-button" id="voice-demo-outlet"/>
+                        <outlet property="voiceToneSegmentedControl" destination="voice-tone-segmented-control" id="voice-tone-outlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="settings-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="751.14503816793888" y="608.4507042253521"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="gear" catalog="system" width="128" height="121"/>
+        <image name="mic.fill" catalog="system" width="110" height="128"/>
+        <image name="paperplane.fill" catalog="system" width="128" height="119"/>
+        <systemColor name="systemGreen">
+            <color red="0.20392156859999999" green="0.78039215689999997" blue="0.34901960780000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="placeholderTextColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.29803921570000003" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlue">
+            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
